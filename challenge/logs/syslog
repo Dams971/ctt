@@ -1,0 +1,25 @@
+Dec 22 15:25:10 web-server-01 systemd[1]: Started System Backup Service.
+Dec 22 15:25:10 web-server-01 backup_service.py[312]: [INFO] Backup Service started on port 8888
+Dec 22 15:25:15 web-server-01 sshd[156]: Connection from 192.168.100.200 port 58234 on 192.168.1.100 port 22
+Dec 22 15:25:20 web-server-01 kernel: [12345.678901] device hidden0 entered promiscuous mode
+Dec 22 15:25:25 web-server-01 systemd[1]: Started tunnel daemon.
+Dec 22 15:25:25 web-server-01 tunnel_daemon[1145]: Tunnel established to 10.10.10.50
+Dec 22 15:25:30 web-server-01 nginx[445]: 192.168.1.50 - - [22/Dec/2024:15:25:30 +0000] "GET /backup HTTP/1.1" 200 1024 "-" "curl/7.68.0"
+Dec 22 15:26:00 web-server-01 backup_service.py[312]: [INFO] Backup request from ('192.168.1.50', 45678)
+Dec 22 15:26:05 web-server-01 backup_service.py[312]: [INFO] Status request processed
+Dec 22 15:26:30 web-server-01 iptables: [UFW BLOCK] IN=eth0 OUT= MAC=02:42:c0:a8:01:64:aa:bb:cc:dd:ee:ff:08:00 SRC=10.0.0.5 DST=192.168.1.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=12345 DF PROTO=TCP SPT=35678 DPT=22222 WINDOW=29200 RES=0x00 SYN URGP=0
+Dec 22 15:27:00 web-server-01 systemd[1]: Started Create Reverse SSH Tunnel.
+Dec 22 15:27:01 web-server-01 socat[1023]: listening on AF=2 0.0.0.0:22222
+Dec 22 15:27:15 web-server-01 kernel: [12400.123456] TCP: request_sock_TCP: Possible SYN flooding on port 9999. Sending cookies.
+Dec 22 15:27:20 web-server-01 nc[834]: Connection from 192.168.100.200:44567
+Dec 22 15:28:00 web-server-01 backup_service.py[312]: [ERROR] Request handling error: [Errno 111] Connection refused
+Dec 22 15:28:30 web-server-01 systemd[1]: backup-service.service: Service hold-off time over, scheduling restart.
+Dec 22 15:28:35 web-server-01 python3[912]: Reverse shell connection established to 192.168.100.200:4444
+Dec 22 15:29:00 web-server-01 nginx[445]: 192.168.200.100 - - [22/Dec/2024:15:29:00 +0000] "GET /admin?token=FLAG_PART_FINAL HTTP/1.1" 200 256 "-" "TunnelClient/1.0"
+Dec 22 15:29:30 web-server-01 tunnel_daemon[1145]: DNS query redirect: company.com -> 192.168.200.100
+Dec 22 15:29:35 web-server-01 tunnel_daemon[1145]: Encrypted packet sent via hidden0 interface
+Dec 22 15:30:00 web-server-01 backup_service.py[312]: [INFO] Exfiltration complete, 2.4MB transferred
+Dec 22 15:30:30 web-server-01 systemd[1]: Stopping System Backup Service...
+Dec 22 15:30:35 web-server-01 systemd[1]: backup-service.service: Main process exited, code=killed, status=9/KILL
+Dec 22 15:30:40 web-server-01 systemd[1]: backup-service.service: Failed with result 'signal'.
+Dec 22 15:30:45 web-server-01 systemd[1]: backup-service.service: Service hold-off time over, scheduling restart.
